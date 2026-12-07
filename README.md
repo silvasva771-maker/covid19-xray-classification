@@ -9,12 +9,26 @@ Kho lưu trữ mã nguồn, kết quả đánh giá định lượng, trực qua
 Bài toán phân loại ảnh X-quang phổi đối mặt với hai thách thức chính: **mất cân bằng dữ liệu giữa các lớp** (lớp `Normal` chiếm tỷ lệ lớn hơn nhiều so với `Viral Pneumonia` và `COVID`) và **sự chồng lấp đặc trưng hình thái mờ phổi** giữa viêm phổi do COVID-19 với các tổn thương mờ phổi thông thường (`Lung_Opacity`).
 
 Dự án tiến hành so sánh đối chứng có kiểm soát giữa hai thế hệ kiến trúc trên cùng một quy trình tiền xử lý và phân chia dữ liệu:
-* **V1.0 (Baseline — Supervised CNN):** `DenseNet-121` và `DenseNet-169` tiền huấn luyện có giám sát trên ImageNet.
-* **V2.0 (Advanced — Self-Supervised Vision Transformer & Modern ConvNet):** `EVA-02 Base` (`eva02_base_patch14_224`, tiền huấn luyện Masked Image Modeling — MIM) và `ConvNeXt V2 Base` (`convnextv2_base.fcmae_ft_in22k_in1k`, tiền huấn luyện Fully Convolutional Masked Autoencoder — FCMAE).
+- **V1.0 (Baseline — Supervised CNN):** `DenseNet-121` và `DenseNet-169` tiền huấn luyện có giám sát trên ImageNet.
+- **V2.0 (Advanced — Self-Supervised Vision Transformer & Modern ConvNet):** `EVA-02 Base` (`eva02_base_patch14_224`, tiền huấn luyện Masked Image Modeling — MIM) và `ConvNeXt V2 Base` (`convnextv2_base.fcmae_ft_in22k_in1k`, tiền huấn luyện Fully Convolutional Masked Autoencoder — FCMAE).
 
 ---
 
-## 2. Cấu trúc kho lưu trữ
+## 2. Tổng hợp liên kết tài nguyên dự án
+
+| Danh mục | Thành phần | Liên kết truy cập |
+| :--- | :--- | :--- |
+| **Lưu trữ tổng hợp** | Toàn bộ tệp dự án, kết quả & trọng số | [Google Drive — Thư mục dự án](https://drive.google.com/drive/u/1/folders/16LROcw-sBjMAq_P__tnXeXJkk77okDTc) |
+| **Notebooks thực nghiệm** | Phiên bản V1 (`DenseNet-121` / `DenseNet-169`) | [Google Colab — Notebook V1](https://colab.research.google.com/drive/16JwkSunG3LRUgCCs1WUWm6QbZ-5MU2J6?usp=sharing) |
+| **Notebooks thực nghiệm** | Phiên bản V2 (`EVA-02 Base` / `ConvNeXt V2 Base`) | [Google Colab — Notebook V2](https://colab.research.google.com/drive/15ItDdgIAZxJ2PoqvX_ptFosPxM4sdDbi?usp=sharing) |
+| **Hugging Face Model (V1.0)** | DenseNet-121 | [hhoangduy2126/covid-19-radiography-densenet121](https://huggingface.co/hhoangduy2126/covid-19-radiography-densenet121) |
+| **Hugging Face Model (V1.0)** | DenseNet-169 | [hhoangduy2126/covid-19-radiography-densenet169](https://huggingface.co/hhoangduy2126/covid-19-radiography-densenet169) |
+| **Hugging Face Model (V2.0)** | EVA-02 Base | [hhoangduy2126/covid-19-radiography-eva02base](https://huggingface.co/hhoangduy2126/covid-19-radiography-eva02base) |
+| **Hugging Face Model (V2.0)** | ConvNeXt V2 Base | [hhoangduy2126/covid-19-radiography-convnextv2base](https://huggingface.co/hhoangduy2126/covid-19-radiography-convnextv2base) |
+
+---
+
+## 3. Cấu trúc kho lưu trữ
 
 ```text
 covid19-xray-classification/
