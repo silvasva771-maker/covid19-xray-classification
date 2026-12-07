@@ -1,0 +1,41 @@
+{
+  "architecture": "densenet169",
+  "library": "torchvision",
+  "num_classes": 4,
+  "label_names": [
+    "COVID",
+    "Lung_Opacity",
+    "Normal",
+    "Viral Pneumonia"
+  ],
+  "id2label": {
+    "0": "COVID",
+    "1": "Lung_Opacity",
+    "2": "Normal",
+    "3": "Viral Pneumonia"
+  },
+  "label2id": {
+    "COVID": 0,
+    "Lung_Opacity": 1,
+    "Normal": 2,
+    "Viral Pneumonia": 3
+  },
+  "preprocessing": {
+    "img_size": 224,
+    "resize": [
+      224,
+      224
+    ],
+    "color_space": "RGB",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "arch": "densenet169",
+  "model_id": "densenet169",
+  "library": "pytorch",
+  "dataset_slug": "tawsifurrahman/covid19-radiography-database",
+  "class_names": [
+    "COVID",
+    "Lung_Opacity",
+    "Normal",
+    "Viral Pneumonia"
+  ],
+  "hyperparameters": {
+    "seed": 42,
+    "img_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "batch_size_per_gpu": 32,
+    "accum_steps": 1,
+    "effective_batch_size": 32,
+    "epochs_frozen": 2,
+    "epochs_finetune": 8,
+    "lr_frozen": 0.001,
+    "lr_finetune": 0.0001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "patience": 3,
+    "use_class_weights": true,
+    "val_test_ratio": 0.3
+  },
+  "best_val_macro_f1": 0.9611901978515213,
+  "test_metrics": {
+    "test_accuracy": 0.9608462267129776,
+    "test_macro_f1": 0.9692032890398175,
+    "classification_report": {
+      "COVID": {
+        "precision": 0.9869402985074627,
+        "recall": 0.9887850467289719,
+        "f1-score": 0.9878618113912232,
+        "support": 535.0
+      },
+      "Lung_Opacity": {
+        "precision": 0.9398663697104677,
+        "recall": 0.9356984478935698,
+        "f1-score": 0.9377777777777778,
+        "support": 902.0
+      },
+      "Normal": {
+        "precision": 0.9601827676240209,
+        "recall": 0.9620667102681492,
+        "f1-score": 0.9611238157464881,
+        "support": 1529.0
+      },
+      "Viral Pneumonia": {
+        "precision": 0.9900497512437811,
+        "recall": 0.9900497512437811,
+        "f1-score": 0.9900497512437811,
+        "support": 201.0
+      },
+      "accuracy": 0.9608462267129776,
+      "macro avg": {
+        "precision": 0.9692597967714331,
+        "recall": 0.9691499890336179,
+        "f1-score": 0.9692032890398175,
+        "support": 3167.0
+      },
+      "weighted avg": {
+        "precision": 0.960812117738384,
+        "recall": 0.9608462267129776,
+        "f1-score": 0.960827262054386,
+        "support": 3167.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        529,
+        3,
+        3,
+        0
+      ],
+      [
+        2,
+        844,
+        56,
+        0
+      ],
+      [
+        5,
+        51,
+        1471,
+        2
+      ],
+      [
+        0,
+        0,
+        2,
+        199
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8643395930463994,
+      "val_loss": 0.7686445555327102,
+      "val_acc": 0.7985475213135459,
+      "val_f1": 0.7804672299064928
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7425048935051337,
+      "val_loss": 0.7203934458403471,
+      "val_acc": 0.7792863909062204,
+      "val_f1": 0.7736438876581265
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5530667257800278,
+      "val_loss": 0.4997261245242421,
+      "val_acc": 0.9362172402904957,
+      "val_f1": 0.9400361445283754
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4545644775776439,
+      "val_loss": 0.44765595443850253,
+      "val_acc": 0.9374802652352384,
+      "val_f1": 0.9454348082374949
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.41636693471165903,
+      "val_loss": 0.44453763415996383,
+      "val_acc": 0.942532365014209,
+      "val_f1": 0.9510917125110865
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.39381672509838855,
+      "val_loss": 0.4518948407213809,
+      "val_acc": 0.9349542153457531,
+      "val_f1": 0.9454850713741484
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3731712910332545,
+      "val_loss": 0.4229578266469018,
+      "val_acc": 0.9475844647931797,
+      "val_f1": 0.9559438794122624
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3574110274071807,
+      "val_loss": 0.42337865212342324,
+      "val_acc": 0.9501105146826649,
+      "val_f1": 0.9574629830992925
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.34509365858586905,
+      "val_loss": 0.4082624575562533,
+      "val_acc": 0.9526365645721503,
+      "val_f1": 0.9611901978515213
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.34099863618289056,
+      "val_loss": 0.4182987058429941,
+      "val_acc": 0.9523208083359647,
+      "val_f1": 0.9593614644779036
+    }
+  ]
+}
