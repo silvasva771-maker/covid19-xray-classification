@@ -13,67 +13,99 @@ datasets:
 - tawsifurrahman/covid19-radiography-database
 ---
 
-# COVID-19 Radiography Classification (eva02_base)
+# Phân loại ảnh X-quang ngực COVID-19 (EVA-02 Base)
 
-Fine-tuned `eva02_base_patch14_224` trên bộ dữ liệu [tawsifurrahman/covid19-radiography-database](https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database) cho bài toán phân loại 4 lớp ảnh X-quang ngực: `COVID`, `Lung_Opacity`, `Normal`, `Viral Pneumonia`.
+Mô hình *EVA-02 Base* (kiến trúc Vision Transformer) thuộc hệ thống phân loại ảnh X-quang ngực được xây dựng trong phạm vi học phần *Trí tuệ nhân tạo (INT3401)* tại *Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội (VNU-UET)*.
 
-## Model & Training Configuration
+Mô hình được tinh chỉnh (fine-tune) trên bộ dữ liệu [COVID-19 Radiography Database](https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database) nhằm tự động phân loại ảnh X-quang lồng ngực vào 4 nhóm:
 
-- **Architecture:** `eva02_base_patch14_224`
-- **Input size:** `224x224` RGB (mean=`[0.485, 0.456, 0.406]`, std=`[0.229, 0.224, 0.225]`)
-- **Classes (4):** `COVID`, `Lung_Opacity`, `Normal`, `Viral Pneumonia`
-- **Exported weights:** `model.safetensors`, `model.onnx` (opset 17, dynamic batch)
-- **2-Stage Training:** 2 epochs warmup head (`lr=0.001`) + tối đa 8 epochs fine-tune (`lr=3e-05`, CosineAnnealingLR, patience=3)
-- **Batch size / Optimization:** `16`/GPU x 1 GPU x accum `2` (effective `32`), FP16 AMP, `label_smoothing=0.05`, `use_class_weights=True`
+- COVID: Tổn thương phổi do COVID-19.
+- Lung_Opacity: Tổn thương mờ phổi (không do COVID-19).
+- Normal: Phim X-quang phổi bình thường.
+- Viral Pneumonia: Viêm phổi do virus khác.
 
-## Evaluation Metrics
+## Cấu hình mô hình & Quá trình huấn luyện
 
-- **Best Validation Macro-F1:** `0.9598`
-- **Test Accuracy:** `0.9615`
-- **Test Macro-F1:** `0.9690`
+- *Kiến trúc mạng:* eva02_base_patch14_224 (timm — Vision Transformer với kích thước patch 14 × 14).
+- *Dữ liệu đầu vào:* Ảnh RGB kích thước 224 × 224, chuẩn hóa theo chuẩn ImageNet (mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225]).
+- *Số lớp phân loại (4 lớp):* COVID, Lung_Opacity, Normal, Viral Pneumonia.
+- *Định dạng trọng số xuất ra:*
+  - model.safetensors: Định dạng lưu trọng số an toàn, tương thích trực tiếp với timm.
+  - model.onnx: Định dạng ONNX (opset 17, hỗ trợ dynamic batch) phục vụ suy luận đa nền tảng và chạy trực tiếp trên trình duyệt.
+- *Chiến lược huấn luyện 2 giai đoạn:*
+  1. Giai đoạn 1 — Khởi động lớp phân loại (Warmup Head): Đóng băng backbone trong 2 epoch, chỉ huấn luyện lớp classifier cuối với tốc độ học lr = 0.001 để ổn định trọng số đầu ra.
+  2. Giai đoạn 2 — Tinh chỉnh toàn mạng (Full Fine-tune): Mở khóa toàn bộ mô hình, huấn luyện tối đa 8 epoch với tốc độ học thấp lr = 3e-05 phù hợp cho Vision Transformer, kết hợp lịch giảm tốc độ học CosineAnnealingLR và dừng sớm (patience = 3).
+- *Tối ưu hóa & Cân bằng lớp:*
+  - Batch size thực tế: 32 (16`/GPU × 1 GPU × cộng dồn gradient accum_steps = 2`).
+  - Tăng tốc tính toán và tối ưu VRAM bằng độ chính xác hỗn hợp *FP16 AMP*.
+  - Giảm quá khớp (overfitting) bằng label_smoothing = 0.05 và cân bằng mẫu giữa các lớp bệnh bằng trọng số lớp (use_class_weights = True).
 
-| Class | Precision | Recall | F1-Score | Support |
+## Kết quả đánh giá
+
+- *Validation Macro-F1 tốt nhất:* 0.9598
+- *Độ chính xác trên tập kiểm thử (Test Accuracy):* 0.9615 (96,15%)
+- *Macro-F1 trên tập kiểm thử (Test Macro-F1):* 0.9690
+
+| Lớp bệnh | Precision | Recall | F1-Score | Số mẫu (Support) |
 | :--- | :---: | :---: | :---: | :---: |
 | COVID | 0.9851 | 0.9888 | 0.9869 | 535 |
 | Lung_Opacity | 0.9351 | 0.9424 | 0.9387 | 902 |
 | Normal | 0.9658 | 0.9595 | 0.9626 | 1529 |
 | Viral Pneumonia | 0.9851 | 0.9900 | 0.9876 | 201 |
 
-## Visualizations
+*Nhận xét nhanh:* Nhờ cơ chế Self-Attention nắm bắt ngữ cảnh toàn cục trên ảnh X-quang, *EVA-02 Base* đạt độ nhạy (Recall) rất cao ở các nhóm bệnh lý quan trọng như Viral Pneumonia (0.9900), COVID (0.9888) và đặc biệt nổi trội ở nhóm khó phân tách là Lung_Opacity (Recall = 0.9424, F1 = 0.9387), qua đó giảm thiểu nguy cơ bỏ sót ca bệnh trên tập kiểm thử.
 
-### Training Curves
+## Trực quan hóa kết quả
+
+### Đường cong huấn luyện (Training Curves)
+Biểu đồ theo dõi quá trình giảm hàm mất mát (Train/Val Loss) và mức độ cải thiện của Validation Macro-F1 qua các epoch:
 ![Training Curves](assets/training_curves.png)
 
-### Confusion Matrix
+### Ma trận nhầm lẫn (Confusion Matrix)
+Phân bố chi tiết kết quả dự đoán so với nhãn thực tế trên tập kiểm thử gồm 3.167 ảnh độc lập:
 ![Confusion Matrix](assets/confusion_matrix.png)
 
-### Grad-CAM Visualization
+### Giải thích mô hình bằng Grad-CAM
+Bản đồ nhiệt (ánh xạ từ chuỗi patch token của Vision Transformer về lưới không gian 2D) thể hiện vùng ảnh X-quang mà mô hình tập trung chú ý nhất khi đưa ra quyết định phân loại:
 ![Grad-CAM Visualization](assets/grad_cam.png)
 
-## Usage (PyTorch)
+## Hướng dẫn sử dụng
 
-```python
+### 1. Suy luận với PyTorch & timm
+
 import torch
 from PIL import Image
 import timm
-model = timm.create_model("hf-hub:hhoangduy2126/covid-19-radiography-eva02-base", pretrained=True).eval()
+
+# Tải trực tiếp mô hình và cấu hình từ Hugging Face Hub
+model = timm.create_model(
+    "hf-hub:hhoangduy2126/covid-19-radiography-eva02base",
+    pretrained=True,
+).eval()
+
+# Tự động thiết lập pipeline tiền xử lý ảnh theo config.json
 data_cfg = timm.data.resolve_model_data_config(model)
 transform = timm.data.create_transform(**data_cfg, is_training=False)
+
+# Dự đoán trên một ảnh X-quang bất kỳ
 image = Image.open("chest_xray.png").convert("RGB")
 with torch.no_grad():
     probs = model(transform(image).unsqueeze(0)).softmax(dim=-1)[0]
-labels = ['COVID', 'Lung_Opacity', 'Normal', 'Viral Pneumonia']
+
+labels = ["COVID", "Lung_Opacity", "Normal", "Viral Pneumonia"]
 pred_idx = probs.argmax().item()
-print(f"Prediction: {labels[pred_idx]} ({probs[pred_idx]:.2%})")
-```
+print(f"Dự đoán: {labels[pred_idx]} ({probs[pred_idx]:.2%})")
 
-## Usage (ONNX Runtime / Static Space)
+### 2. Suy luận với ONNX Runtime / Web Demo (Static Space)
 
-```python
 import numpy as np
 import onnxruntime as ort
 
 session = ort.InferenceSession("model.onnx", providers=["CPUExecutionProvider"])
-# x: float32 array shape (1, 3, 224, 224) đã chuẩn hóa RGB theo mean/std trong config
+# x: mảng float32 kích thước (1, 3, 224, 224) đã chuẩn hóa RGB theo mean/std trong config.json
 logits = session.run(["logits"], {"input": x})[0]
-```
+
+## Thông tin học thuật & Miễn trừ trách nhiệm
+
+- *Bối cảnh thực hiện:* Dự án môn học *Trí tuệ nhân tạo (INT3401)* — Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (*VNU-UET*).
+- *Giới hạn sử dụng:* Mô hình được phát triển phục vụ mục đích học tập, nghiên cứu và đánh giá kỹ thuật thị giác máy tính. Kết quả dự đoán chỉ mang tính tham khảo và *không thay thế* cho chẩn đoán lâm sàng của bác sĩ chuyên khoa.
