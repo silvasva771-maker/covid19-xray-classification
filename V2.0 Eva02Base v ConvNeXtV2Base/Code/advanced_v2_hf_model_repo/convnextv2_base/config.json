@@ -1,0 +1,63 @@
+{
+  "architecture": "convnextv2_base",
+  "num_classes": 4,
+  "num_features": 1024,
+  "global_pool": "avg",
+  "label_names": [
+    "COVID",
+    "Lung_Opacity",
+    "Normal",
+    "Viral Pneumonia"
+  ],
+  "model_args": {
+    "num_classes": 4,
+    "in_chans": 3,
+    "global_pool": "avg"
+  },
+  "pretrained_cfg": {
+    "tag": "fcmae_ft_in22k_in1k",
+    "custom_load": false,
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "fixed_input_size": false,
+    "interpolation": "bilinear",
+    "crop_pct": 1.0,
+    "crop_mode": "squash",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "num_classes": 4,
+    "pool_size": [
+      7,
+      7
+    ],
+    "first_conv": "stem.0",
+    "classifier": "head.fc",
+    "license": "cc-by-nc-4.0",
+    "origin_url": "https://github.com/facebookresearch/ConvNeXt-V2",
+    "paper_name": "ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders",
+    "paper_ids": "arXiv:2301.00808"
+  },
+  "id2label": {
+    "0": "COVID",
+    "1": "Lung_Opacity",
+    "2": "Normal",
+    "3": "Viral Pneumonia"
+  },
+  "label2id": {
+    "COVID": 0,
+    "Lung_Opacity": 1,
+    "Normal": 2,
+    "Viral Pneumonia": 3
+  }
+}
