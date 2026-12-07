@@ -1,4 +1,4 @@
-# COVID-19 Chest X-Ray Classification: From CNN Baselines (DenseNet) to Self-Supervised Vision Backbones (EVA-02 & ConvNeXt V2)
+# Phân loại ảnh X-Quang phổi phát hiện Bệnh lý hô hấp (Pneumonia / COVID-19 Detection)
 
 Kho lưu trữ mã nguồn, kết quả đánh giá định lượng, trực quan hóa vùng tập trung (Grad-CAM) và trọng số mô hình đã tinh chỉnh cho bài toán phân loại tự động 4 nhóm bệnh lý trên ảnh X-quang lồng ngực: **`COVID`**, **`Lung_Opacity`**, **`Normal`**, và **`Viral Pneumonia`**.
 
